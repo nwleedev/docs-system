@@ -53,3 +53,5 @@ temps/
 
 # git worktrees
 .worktrees
+
+.codex-attachments/
