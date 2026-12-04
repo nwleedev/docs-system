@@ -14,6 +14,8 @@
 
 - Write direct, natural English. Do not preserve the structure of another language when it hides the actor, action, condition, or result.
 - Check what an abstract phrase refers to in context, even if it sounds polished. Keep established technical terms when their meaning is precise. Otherwise name the rule or action. If the sources do not establish the intended meaning, ask the user.
+- Do not use plain everyday verbs such as `look at`, `drag`, `weave`, `bundle`, `pull`, `send`, `let know`, `call`, `split`, `cut down`, `jot down`, `put together`, `make`, `gather`, and `fill` in documents.
+  - Do not use plain terms in Korean like these. `보다`, `끌다`, `엮다`, `묶다`, `당기다`, `보내다`, `알리다`, `부르다`, `나누다`, `줄이다`, `적다`, `짜다`, `만들다`, `모으다`, `채우다`
 
 **Document and commit descriptions**
 
