@@ -28,3 +28,24 @@ If an existing passage has no place in the proposed structure, pause and reconsi
 Compare the reorganized text with the essential content identified earlier. Keep a place for any missing material and tell the user what is missing. You can use `<blank>` to mark an empty section. If the document already uses that marker, choose one the reader can distinguish. Add a suggested example beside the gap only if the user explicitly requests examples.
 
 After rearranging the document, compare it with the original to confirm that the text has been preserved.
+
+## `nwc` blocks
+
+A prompt or document may contain a block marked by `nwc` at the beginning and end. Move the sentences inside the block without changing their wording.
+
+- If the block appears in the prompt, place its sentences in the relevant document.
+- If the block already appears in a document, move its sentences to suitable locations within that document.
+
+Remove the `nwc` markers after moving the sentences.
+
+### Example
+
+A prompt or document may contain the following text.
+
+nwc
+
+- Conduct a code review at each step of the plan.
+- Research design references from multiple perspectives when designing the service.
+- Research multiple algorithms when developing a strategy.
+
+nwc
