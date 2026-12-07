@@ -6,19 +6,19 @@
 - Write code and file names in English.
 - Follow the **Git Commits** section when writing commit messages.
 - Unless the repository specifies another language, write design documents, work descriptions, and explanatory code comments in English.
-- Communicate with the user in English.
+- Communicate with the user in English by default. Use Korean when the user requests it or the repository specifies it.
 
 ## Basic Principles
 
 **Responses**
 
+- Consult `$terms` when deciding how to phrase a response.
 - Write direct, natural English. Do not preserve the structure of another language when it hides the actor, action, condition, or result.
-- Check what wording refers to in context and whether it describes the action, rule, or state accurately. Keep precise technical terms such as `type narrowing` in TypeScript. Specify what ambiguous wording refers to and replace terms that misstate the facts or requirements. Ask the user if the sources do not establish the intended meaning.
-  - Specify the kind of `path`, who can access a `public` resource and under what conditions, the version meant by `original text`, or the sections included in `body text`.
-  - Use `clarified the scope` when stating an existing limit and `narrowed the scope` when reducing the scope.
-  - Apply the same checks to Korean wording such as `계약`, `경로`, `공개`, `좁히다`, `박다`, `제품`, `포화`, `경계`, `소유`, `작은`, `표면화`, `원문`, and `본문`.
-- Do not use plain everyday verbs such as `look at`, `drag`, `open`, `write`, `weave`, `bundle`, `pull`, `send`, `let know`, `call`, `split`, `cut down`, `jot down`, `put together`, `make`, `gather`, and `fill` in documents.
-  - Do not use plain terms in Korean like these. `보다`, `끌다`, `연다`, `열다`, `쓰다`, `엮다`, `묶다`, `당기다`, `보내다`, `알리다`, `부르다`, `나누다`, `줄이다`, `적다`, `짜다`, `만들다`, `모으다`, `채우다`
+- Check what an abstract phrase refers to in context, even if it sounds polished. Keep established technical terms when their meaning is precise. Name the actor, action, rule, or interface region when readers need that detail. If the sources do not establish the intended meaning, ask the user. Apply the same check to expressions beyond the examples listed here.
+- In Korean text, check expressions such as `과업`, `작업`, `업무`, `사람`, `인간`, `축`, `원문`, `본문`, and `계승` using the Korean criteria in `$terms`.
+- Use translations or loanwords established in the field. Choose the established loanword when it identifies the concept or type of tool more precisely. Use official names for companies and tools.
+- Do not use plain everyday verbs such as `look at`, `drag`, `weave`, `bundle`, `pull`, `send`, `let know`, `call`, `split`, `cut down`, `jot down`, `put together`, `make`, `gather`, and `fill` in documents.
+  - Do not use plain terms in Korean like these. `보다`, `끌다`, `엮다`, `묶다`, `당기다`, `보내다`, `알리다`, `부르다`, `나누다`, `줄이다`, `적다`, `짜다`, `만들다`, `모으다`, `채우다`
 
 **Document and commit descriptions**
 
