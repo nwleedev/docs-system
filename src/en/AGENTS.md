@@ -18,7 +18,7 @@
 - In Korean text, check expressions such as `과업`, `작업`, `업무`, `사람`, `인간`, `축`, `원문`, `본문`, `계승`, `행`, `열`, `줄`, `깊이`, `계층`, `회귀`, `해소`, `칸`, `절`, and `층` using the Korean criteria in `$terms`.
 - Use translations or loanwords established in the field. Choose the established loanword when it identifies the concept or type of tool more precisely. Use official names for companies and tools.
 - Do not use plain everyday verbs such as `look at`, `drag`, `weave`, `bundle`, `pull`, `send`, `let know`, `call`, `split`, `cut down`, `jot down`, `put together`, `make`, `gather`, and `fill` in documents.
-  - Do not use plain terms in Korean like these. `보다`, `끌다`, `엮다`, `묶다`, `당기다`, `보내다`, `알리다`, `부르다`, `나누다`, `줄이다`, `적다`, `짜다`, `만들다`, `모으다`, `채우다`, `열다`, `닫다`, `쓰다`
+  - Do not use plain terms in Korean like these. `보다`, `끌다`, `엮다`, `묶다`, `당기다`, `보내다`, `알리다`, `부르다`, `나누다`, `줄이다`, `적다`, `짜다`, `만들다`, `모으다`, `채우다`, `열다`, `닫다`, `쓰다`, `붙이다`, `걸다`, `넘기다`, `띄우다`, `돈다`, `돌리다`, `넣다`, `빼다`
 
 **Document and commit descriptions**
 
