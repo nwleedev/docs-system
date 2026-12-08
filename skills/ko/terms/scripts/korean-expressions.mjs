@@ -903,6 +903,175 @@ const ruleDefinitions = [
     positives: ["두 설정의 제한 시간을 비교한다."],
   },
   {
+    id: "ko.pull-along",
+    mode: "word",
+    terms: [
+      { lemma: "끌다", pos: "verb" },
+      { lemma: "끌어오다", pos: "verb" },
+    ],
+    expressions: ["끌다"],
+    message: "드래그로 옮기는 물체, 조회하는 데이터 또는 포함하는 항목을 명시합니다.",
+    queries: [
+      "화면에서 무엇을 어디로 드래그합니까?",
+      "데이터를 조회하거나 특정 항목을 새 목록에 포함합니까?",
+    ],
+    negatives: ["선행 문항을 끌어온다."],
+    positives: ["선택한 문항을 푸는 데 필요한 선행 문항을 학습 목록에 추가한다."],
+  },
+  {
+    id: "ko.weave",
+    mode: "word",
+    terms: [{ lemma: "엮다", pos: "verb" }],
+    expressions: ["엮다"],
+    message: "연결하거나 합성하는 대상과 적용 기준을 확인합니다.",
+    queries: [
+      "기록을 어떤 키나 시간 범위로 같은 사건에 연결합니까?",
+      "이미지나 음성은 어떤 순서와 형식으로 합성합니까?",
+    ],
+    negatives: ["장애 신호를 엮는다."],
+    positives: ["작업 ID가 같고 30분 이내에 감지된 장애 신호를 같은 사건에 연결한다."],
+  },
+  {
+    id: "ko.group",
+    mode: "word",
+    terms: [{ lemma: "묶다", pos: "verb" }],
+    expressions: ["묶다"],
+    message: "항목을 분류하는 기준과 생성할 단위를 명시합니다.",
+    queries: [
+      "무엇을 어떤 조건으로 한 그룹, 파일 또는 요청에 포함합니까?",
+    ],
+    negatives: ["업데이트를 묶는다."],
+    positives: ["마이너 및 패치 업데이트를 한 PR로 제출한다."],
+  },
+  {
+    id: "ko.pull",
+    mode: "word",
+    terms: [{ lemma: "당기다", pos: "verb" }],
+    expressions: ["당기다"],
+    message: "실제 제스처, 화면 배치 변경 또는 일정 변경을 구별합니다.",
+    queries: [
+      "무엇을 어느 방향으로 이동합니까?",
+      "일정을 조정한다면 변경 전후의 시각은 언제입니까?",
+    ],
+    negatives: ["회의 시작을 당긴다."],
+    positives: ["회의 시작 시각을 14시에서 13시로 변경한다.", "목록 맨 위에서 아래로 당겨 새로고침한다."],
+  },
+  {
+    id: "ko.open",
+    mode: "word",
+    terms: [{ lemma: "열다", pos: "verb" }],
+    expressions: ["열다"],
+    message: "대상을 열람하거나 표시하는 동작과 접근 허용을 구별합니다.",
+    queries: [
+      "문서, 화면, 대화 상자 중 무엇을 표시합니까?",
+      "API나 포트를 가리킨다면 누가 어떤 조건에서 접근할 수 있습니까?",
+    ],
+    negatives: ["관리 기능을 연다."],
+    positives: ["관리자에게만 계정 관리 화면에 대한 접근을 허용한다."],
+  },
+  {
+    id: "ko.attach",
+    mode: "word",
+    terms: [{ lemma: "붙이다", pos: "verb" }],
+    expressions: ["붙이다"],
+    message: "첨부, 값 추가, 설정 적용 중 실제 동작을 명시합니다.",
+    queries: [
+      "파일을 첨부합니까, URL에 매개변수를 추가합니까, 화면 요소에 CSS 클래스를 적용합니까?",
+    ],
+    negatives: ["모달에 클래스를 붙인다."],
+    positives: ["스크롤 숨김이 활성화되면 모달 콘텐츠에 vs-hide-scroll CSS 클래스를 적용한다."],
+  },
+  {
+    id: "ko.set-up",
+    mode: "word",
+    terms: [{ lemma: "걸다", pos: "verb" }],
+    expressions: ["걸다"],
+    message: "조건 설정, 잠금 획득, 비동기 실행 중 무엇을 뜻하는지 확인합니다.",
+    queries: [
+      "적용할 조건이나 획득할 잠금을 명시할 수 있습니까?",
+      "비동기 실행이라면 호출자가 완료를 기다립니까?",
+    ],
+    negatives: ["쿠키 삭제만 걸어 두고 기다리지 않는다."],
+    positives: ["보안 저장소의 쿠키 삭제를 시작한 뒤 삭제 완료를 기다리지 않고 반환한다."],
+  },
+  {
+    id: "ko.pass",
+    mode: "word",
+    terms: [{ lemma: "넘기다", pos: "verb" }],
+    expressions: ["넘기다"],
+    message: "전달 대상과 전달 방식 또는 탐색할 위치를 명시합니다.",
+    queries: [
+      "함수 인수나 명령 옵션으로 어떤 값을 전달합니까?",
+      "페이지를 전환하거나 다음 단계로 이동하는 동작입니까?",
+    ],
+    negatives: ["모델을 옵션으로 넘긴다."],
+    positives: ["--ball-model 옵션에 모델 가중치 파일의 위치를 지정한다."],
+  },
+  {
+    id: "ko.show",
+    mode: "word",
+    terms: [{ lemma: "띄우다", pos: "verb" }],
+    expressions: ["띄우다"],
+    message: "화면에 표시하는 요소와 실제로 실행하는 서비스를 구별합니다.",
+    queries: [
+      "어떤 대화 상자, 카드 또는 메시지를 표시합니까?",
+      "서버나 앱이라면 어떤 설정으로 실행합니까?",
+    ],
+    negatives: ["복원한 DB로 API를 띄운다."],
+    positives: ["복원한 데이터베이스에 연결해 API 서버를 실행한다."],
+  },
+  {
+    id: "ko.run-intransitive",
+    mode: "word",
+    terms: [{ lemma: "돌다", pos: "verb" }],
+    expressions: ["돌다", "돈다"],
+    message: "무엇이 어떤 조건에서 실행되거나 반복되는지 확인합니다.",
+    queries: [
+      "어떤 프로세스나 배치가 실행됩니까? 실행 주기나 시작 조건은 무엇입니까?",
+      "회전이나 순환을 뜻하는 정확한 표현입니까?",
+    ],
+    negatives: ["검사가 돈다."],
+    positives: ["PR에 커밋을 추가할 때 통합 테스트가 실행된다."],
+  },
+  {
+    id: "ko.run",
+    mode: "word",
+    terms: [{ lemma: "돌리다", pos: "verb" }],
+    expressions: ["돌리다"],
+    message: "실행, 전환, 회전 등 실제 동작과 대상을 명시합니다.",
+    queries: [
+      "어떤 테스트, 명령 또는 프로세스를 어떤 조건에서 실행합니까?",
+      "값을 되돌리거나 화면 요소를 회전하는 동작입니까?",
+    ],
+    negatives: ["수정 전 코드에서 새 테스트를 돌린다."],
+    positives: ["수정 전 코드에서 부모 없는 커밋을 처리하는 테스트를 실행한다."],
+  },
+  {
+    id: "ko.insert",
+    mode: "word",
+    terms: [{ lemma: "넣다", pos: "verb" }],
+    expressions: ["넣다"],
+    message: "입력하거나 설정할 값과 적용 위치를 명시합니다.",
+    queries: [
+      "입력란에 값을 입력합니까, 환경 변수에 값을 설정합니까, 데이터베이스에 레코드를 삽입합니까?",
+    ],
+    negatives: ["환경 변수에 메모리 제한값을 넣는다."],
+    positives: ["JAVA_TOOL_OPTIONS 환경 변수에 JVM 메모리 제한값을 설정한다."],
+  },
+  {
+    id: "ko.exclude",
+    mode: "word",
+    terms: [{ lemma: "빼다", pos: "verb" }],
+    expressions: ["빼다"],
+    message: "제외, 삭제, 제거 또는 뺄셈 중 실제 동작을 확인합니다.",
+    queries: [
+      "대상을 응답이나 계산에서 제외합니까, 저장된 데이터를 삭제합니까?",
+      "수치에서 어떤 값을 차감합니까?",
+    ],
+    negatives: ["숨긴 상품을 뺀다."],
+    positives: ["숨김 상태인 상품을 비교 응답에서 제외한다."],
+  },
+  {
     id: "ko.identify",
     mode: "word",
     terms: [{ lemma: "짚다", pos: "verb" }],
@@ -1052,6 +1221,7 @@ const FINAL_SS = "\u11bb";
 const FINAL_LM = "\u11b1";
 const brightVowels = new Set(["\u1161", "\u1169"]);
 const contractedVowels = new Map([
+  ["\u1162", "\u1162"], // ㅐ + ㅓ → ㅐ
   ["\u1169", "\u116a"], // ㅗ + ㅏ → ㅘ
   ["\u116e", "\u116f"], // ㅜ + ㅓ → ㅝ
   ["\u1175", "\u1167"], // ㅣ + ㅓ → ㅕ
