@@ -10,7 +10,7 @@
  * }} ExpressionRule
  */
 
-/** @typedef {{lemma: string, pos: "adjective" | "verb", aux?: "active" | "passive" | "state", conjugation?: "reu"}} Term */
+/** @typedef {{lemma: string, pos: "adjective" | "verb", aux?: "active" | "passive" | "state", conjugation?: "reu", bare?: false}} Term */
 
 /**
  * @typedef {ExpressionRule & {
@@ -1046,6 +1046,69 @@ const ruleDefinitions = [
     positives: ["회의 시작 시각을 14시에서 13시로 변경한다.", "목록 맨 위에서 아래로 당겨 새로고침한다."],
   },
   {
+    id: "ko.push-or-delay",
+    mode: "word",
+    terms: [
+      { lemma: "밀다", pos: "verb", bare: false },
+      { lemma: "밀리다", pos: "verb" },
+    ],
+    expressions: ["밀다", "밀리다"],
+    message: "푸시, 병합, 배포, 상태 전송 또는 일정 변경 중 실제로 수행한 동작과 대상을 명시합니다.",
+    queries: [
+      "원격 브랜치에 푸시합니까, 변경을 병합합니까, 배포를 실행합니까?",
+      "상태를 전송한다면 송신 주체와 수신 대상은 무엇입니까?",
+      "시각이나 순서가 바뀌었습니까? 물체나 화면 요소를 이동한다면 방향은 어디입니까?",
+    ],
+    negatives: ["변경 커밋을 원격에 민다.", "서버가 대전 상태를 브라우저에 SSE로 밀어 준다.", "화요일 배포가 목요일로 밀렸다."],
+    positives: [
+      "변경 커밋을 원격 브랜치에 푸시한다.",
+      "서버가 대전 상태를 브라우저에 SSE로 전송한다.",
+      "배포 일정을 화요일에서 목요일로 변경했다.",
+    ],
+  },
+  {
+    id: "ko.release-or-resolve",
+    mode: "word",
+    terms: [
+      { lemma: "풀다", pos: "verb", bare: false },
+      { lemma: "풀리다", pos: "verb" },
+    ],
+    expressions: ["풀다", "풀리다"],
+    message: "해제할 제약, 해결한 충돌 또는 변환할 데이터처럼 실제 대상과 동작을 명시합니다.",
+    queries: [
+      "잠금을 해제합니까, 제한을 완화합니까, 접근 권한을 부여합니까? 조건은 무엇입니까?",
+      "병합 충돌을 해결했다면 어느 파일에서 무엇을 수정했습니까?",
+      "압축을 해제합니까, 데이터를 다른 형식으로 직렬화합니까? 입력과 출력 형식은 무엇입니까?",
+    ],
+    negatives: [
+      "수정 결과가 오면 문서 잠금을 푼다.",
+      "CSS 병합 충돌을 푼 뒤 누락된 닫는 괄호 두 개를 복구했다.",
+      "노드 변수를 YAML로 풀어 임시 파일에 저장한다.",
+    ],
+    positives: [
+      "수정 요청의 결과가 도착하면 문서 잠금을 해제한다.",
+      "CSS 병합 충돌을 해결한 뒤 누락된 닫는 괄호 두 개를 복구했다.",
+      "노드 변수를 YAML로 직렬화해 임시 파일에 저장한다.",
+    ],
+  },
+  {
+    id: "ko.tangle",
+    mode: "word",
+    terms: [{ lemma: "꼬이다", pos: "verb" }],
+    expressions: ["꼬이다"],
+    message: "실패가 발생한 조건과 확인한 결과를 명시합니다. 추정한 원인은 관찰한 사실과 구별합니다.",
+    queries: [
+      "어떤 조건에서 중복 실행, 순서 변경 또는 예상과 다른 화면 전환이 발생했습니까?",
+      "실행 기록에서 무엇을 관찰했으며 어떤 원인을 확인했습니까?",
+      "전선이나 실처럼 물리적으로 얽힌 상태를 설명하는 표현입니까?",
+    ],
+    negatives: ["서버를 재시작하면 실행 상태가 꼬일 수 있다.", "뒤로 가기 꼬임을 수정했다."],
+    positives: [
+      "서버 재시작 후 기존 자동화가 실행 중인 장비에서 다시 시작하면 두 번째 프로세스가 실행될 수 있다.",
+      "등록 완료 화면에서 뒤로 가기를 선택하면 완료 화면이 다시 표시되는 문제를 수정했다.",
+    ],
+  },
+  {
     id: "ko.open",
     mode: "word",
     terms: [{ lemma: "열다", pos: "verb" }],
@@ -1703,6 +1766,7 @@ function validateTerms(rule, lemmas) {
       stem.length === 0 ||
       ![...stem].every((character) => isMorphologyTokenCodePoint(character.codePointAt(0))) ||
       !["adjective", "verb"].includes(term.pos) ||
+      (term.bare !== undefined && term.bare !== false) ||
       (term.conjugation !== undefined &&
         (term.conjugation !== "reu" || !term.lemma.endsWith("르다"))) ||
       (term.aux !== undefined && !["active", "passive", "state"].includes(term.aux)) ||
@@ -1828,6 +1892,7 @@ function buildExpressionIndex(definitions) {
       const stem = term.lemma.slice(0, -1).normalize("NFD");
       const bare = labels.some((label) => label.surface === stem);
       for (const [surface, length] of buildForms(term, bare, benefactiveForms)) {
+        if (term.bare === false && surface === stem) continue;
         const descriptor = makeTermDescriptor(rule, index, surface, length, labels);
         addTermDescriptor(token, surface, descriptor);
       }
