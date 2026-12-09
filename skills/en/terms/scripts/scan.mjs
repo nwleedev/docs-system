@@ -1224,11 +1224,12 @@ async function runSelfTest() {
     omitted: 1,
   });
 
-  const byteLimitedExpressions = limitCheckByBytes(cappedExpressions, 8 * 1024);
+  const expressionByteLimit = 16 * 1024;
+  const byteLimitedExpressions = limitCheckByBytes(cappedExpressions, expressionByteLimit);
   assert.equal(byteLimitedExpressions.summary.total, 20_001);
   assert.equal(byteLimitedExpressions.summary.shown < 20_000, true);
   assert.equal(
-    Buffer.byteLength(JSON.stringify(byteLimitedExpressions), "utf8") <= 8 * 1024,
+    Buffer.byteLength(JSON.stringify(byteLimitedExpressions), "utf8") <= expressionByteLimit,
     true,
   );
   assert.throws(() => limitCheckByBytes(cappedExpressions, 1), /output:too-large/u);

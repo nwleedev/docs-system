@@ -14,7 +14,7 @@
 
 /**
  * @typedef {ExpressionRule & {
- *   mode: "literal" | "lemma" | "phrase" | "noun" | "word" | "particle",
+ *   mode: "literal" | "lemma" | "phrase" | "noun" | "word" | "particle" | "hangul-start" | "table-position",
  *   numbered?: boolean,
  *   terms?: ReadonlyArray<Term>,
  *   prefix?: string
@@ -63,6 +63,8 @@
 const MAX_WARNINGS = 20_000;
 /** @type {number} */
 const MAX_QUOTE_UTF16 = 480;
+/** @type {Term} */
+const reduceTerm = { lemma: "줄이다", pos: "verb" };
 
 /** @type {ReadonlyArray<Omit<InternalRule, "kind" | "mode"> & {mode?: InternalRule["mode"]}>} */
 const ruleDefinitions = [
@@ -131,7 +133,7 @@ const ruleDefinitions = [
   {
     id: "ko.user-facing",
     expressions: ["사용자-facing"],
-    message: "한국어 문장에 영어 보통명사를 혼합하지 않고 실제 표시 대상을 설명할 수 있는지 확인합니다.",
+    message: "영어 보통명사가 가리키는 표시 내용을 한국어로 설명할 수 있는지 확인합니다.",
     queries: ["제품명이나 API 이름처럼 원문을 유지해야 합니까?", "사용자에게 표시되는 내용을 명시할 수 있습니까?"],
     negatives: ["사용자-facing 오류 문구를 수정합니다."],
     positives: ["사용자에게 표시할 오류 문구를 수정합니다."],
@@ -531,6 +533,81 @@ const ruleDefinitions = [
     positives: ["파일 업로드 기능은 CSV 파일을 받아 주문 목록을 만듭니다."],
   },
   {
+    id: "ko.actual-measurement",
+    mode: "hangul-start",
+    expressions: ["실측", "미실측", "재실측", "정밀실측", "현장실측"],
+    message: "실행이나 기능 확인을 뜻하면 확인한 동작을 명시합니다. 수치를 보고할 때는 측정 대상, 방법과 결과를 밝힙니다.",
+    queries: [
+      "직접 측정한 값, 추정치, 기존 기록에서 집계한 값, 기능의 실행 여부 중 무엇을 확인했습니까?",
+      "어떤 환경과 방법으로 무엇을 확인했습니까?",
+      "직접 측정한 값을 계산값과 구별하는 용례이거나 분야에서 정한 명칭 또는 정확한 인용입니까?",
+    ],
+    negatives: ["VoiceOver를 실측했다.", "번들 크기는 아직 미실측이다."],
+    positives: [
+      "VoiceOver를 켜고 알림이 음성으로 안내되는지 확인했다.",
+      "번들 크기는 아직 측정하지 않았다.",
+      "표준 빌드에서 대상 청크의 gzip 크기를 측정했다. 합계는 31,887바이트였다.",
+      "현장 실측값과 설계 도면의 치수를 대조한다.",
+    ],
+  },
+  {
+    id: "ko.unintended-inclusion",
+    mode: "hangul-start",
+    expressions: ["혼입", "미혼입", "이물혼입", "교차혼입", "데이터혼입", "로그혼입", "문구혼입"],
+    message: "포함된 항목과 그 위치를 명시합니다. 제외해야 하는 항목이면 제외 기준도 밝힙니다.",
+    queries: [
+      "어떤 값이나 문구가 어느 집계, 출력 또는 문서에 포함됐습니까?",
+      "잘못 포함된 사실을 보고합니까? 포함되지 않도록 적용할 규칙을 설명합니까?",
+      "이물 혼입처럼 분야에서 뜻이 정해진 표현이거나 정확한 인용입니까?",
+    ],
+    negatives: ["경고 메시지 혼입으로 테스트가 실패했다.", "집계표에 개발 데이터가 혼입되지 않도록 한다."],
+    positives: [
+      "표준 오류의 경고가 비교 대상 출력에 포함돼 테스트가 실패했다.",
+      "개발 환경의 주문은 운영 보고서 집계에서 제외한다.",
+      "포장 공정에서 이물 혼입 여부를 검사한다.",
+    ],
+  },
+  {
+    id: "ko.mixing",
+    mode: "hangul-start",
+    expressions: ["혼합", "한영혼합", "언어혼합", "데이터혼합", "색상혼합"],
+    message: "어떤 항목을 어디에 함께 사용하며 어떤 방식으로 표시, 처리 또는 집계하는지 명시합니다.",
+    queries: [
+      "어떤 항목을 함께 표시하거나 처리합니까? 구성 요소, 비율 또는 처리 순서가 필요합니까?",
+      "값을 합산합니까? 여러 형식의 입력을 같은 실행에서 처리합니까?",
+      "혼합 정밀도처럼 정해진 기술 용어이거나 정확한 인용입니까?",
+    ],
+    negatives: ["성공과 실패가 혼합된 경우를 테스트한다.", "운영과 개발 수치를 혼합한다."],
+    positives: [
+      "성공 요청과 실패 요청을 함께 실행하고 CSV의 지연 시간 백분위수가 성공 요청만으로 계산되는지 확인한다.",
+      "운영 환경과 개발 환경에서 집계한 요청 수를 합산한다.",
+      "혼합 정밀도 학습에 16비트와 32비트 부동 소수점 형식을 사용한다.",
+    ],
+  },
+  {
+    id: "ko.budget",
+    mode: "noun",
+    terms: [{ lemma: "예산하다", pos: "verb" }],
+    expressions: [
+      "예산", "예산안", "예산액", "예산한도", "예산초과", "예산소진", "예산배정",
+      "시간예산", "토큰예산", "입력예산", "출력예산", "성능예산", "오류예산", "컨텍스트예산",
+    ],
+    message: "시간, 토큰 수와 크기는 실제 상한, 목표값, 배정량 또는 사용량을 단위와 함께 명시합니다.",
+    queries: [
+      "예정된 비용이나 수입과 지출 계획을 가리킵니까?",
+      "상한, 목표값, 배정량, 이미 사용한 양, 남은 허용량 중 무엇입니까? 단위와 적용 대상 또는 기간은 무엇입니까?",
+      "SLO에서 계산한 오류 예산처럼 분야에서 정의한 용어이거나 정확한 인용입니까?",
+    ],
+    negatives: ["토큰 예산은 2,000이다.", "검토 시간 예산이 소진됐다.", "번들 크기 예산은 200 KiB다."],
+    positives: [
+      "응답당 출력 토큰 상한은 2,000개다.",
+      "검토에 허용된 10분이 지났다.",
+      "압축한 자바스크립트 번들 크기는 200 KiB 이하여야 한다.",
+      "상반기 교육 예산에 강사료 500만 원을 배정했다.",
+      "요청 성공률 SLO가 99.9%일 때 오류 예산은 측정 기간의 전체 요청 중 0.1%다.",
+    ],
+  },
+  {
     id: "ko.behavior",
     mode: "noun",
     terms: [{ lemma: "동작하다", pos: "verb" }],
@@ -658,47 +735,59 @@ const ruleDefinitions = [
   },
   {
     id: "ko.table-positions",
-    mode: "noun",
-    numbered: true,
-    expressions: ["행", "열"],
-    message: "표나 SQL의 구조를 뜻하는지, 화면 항목이나 데이터 필드의 이름이 생략되었는지 확인합니다.",
-    queries: [
-      "화면에서 선택하는 항목, 저장하는 레코드, API에서 사용하는 필드의 이름은 무엇입니까?",
-      "표 좌표, SQL 스키마 또는 잠금 단위를 가리키는 정확한 표현입니까?",
+    mode: "table-position",
+    expressions: [
+      "행", "열", "행번호", "열번호", "행잠금", "행단위", "행높이", "열너비", "열이름",
+      "빈행", "헤더행", "데이터행", "상태열",
     ],
-    negatives: ["답장 대기 위젯에서 행을 선택한다.", "API 응답 열을 추가한다."],
+    message: "표, 화면, 데이터 구조에서 해당 표현을 명시적으로 허용한 지시가 있는지 확인합니다. 허용 범위 밖에서는 셀 주소나 레코드 종류처럼 실제 대상을 명시합니다.",
+    queries: [
+      "발견한 표현이 표의 위치, 화면 항목 또는 데이터 구조를 뜻합니까?",
+      "이번 결과물에 적용되는 지시가 해당 표현의 사용을 명시적으로 허용하거나 요구합니까? 표 좌표, SQL 스키마와 잠금 단위에도 이 조건을 적용합니다.",
+      "셀 주소, 화면 항목 이름, 저장하는 레코드의 종류 또는 실제 필드 이름으로 대상을 명시할 수 있습니까?",
+    ],
+    negatives: [
+      "답장 대기 위젯에서 행을 선택한다.",
+      "스프레드시트의 3행 2열을 선택한다.",
+      "주문 테이블에 상태 열을 추가한다.",
+      "수정할 주문에 행 잠금을 적용한다.",
+    ],
     positives: [
       "답장 대기 항목을 선택하면 연결된 Teams 채팅이 열린다.",
-      "API 응답에 출석 기록 배열을 추가한다.",
-      "스프레드시트의 3행 2열을 선택한다.",
+      "스프레드시트에서 B3 셀을 선택한다.",
+      "주문 테이블에 `status` 컬럼을 추가한다.",
+      "수정 대상 주문 레코드에 잠금을 적용한다.",
     ],
   },
   {
     id: "ko.line",
     mode: "noun",
     numbered: true,
-    expressions: ["줄"],
-    message: "텍스트가 표시되거나 개행되는 단위인지, 목록 항목이나 기록을 가리키는지 확인합니다.",
-    queries: [
-      "항목이나 기록을 가리키면 어떤 이름이나 종류로 식별할 수 있습니까?",
-      "코드 줄 번호나 화면의 표시 줄 수를 나타냅니까?",
-      "동사 ‘줄이다’의 활용형이나 ‘사용할 줄 안다’의 의존 명사입니까?",
+    expressions: [
+      "줄", "줄번호", "줄바꿈", "줄간격", "줄수", "줄씩", "줄짜리",
+      "한줄", "두줄", "세줄", "한줄씩", "빈줄", "첫줄", "마지막줄",
     ],
-    negatives: ["검수 목록에 상품 줄을 추가한다."],
-    positives: ["검수 목록에 상품 항목을 추가한다.", "제목은 최대 2줄로 표시한다."],
+    message: "표시 단위, 코드 위치 또는 목록 항목을 뜻하면 명시적으로 허용한 지시가 있는지 확인합니다. 허용 범위 밖에서는 실제 위치나 항목 이름을 명시합니다.",
+    queries: [
+      "동사 ‘줄이다’의 활용형이나 ‘사용할 줄 안다’의 의존 명사입니까?",
+      "이번 결과물에 적용되는 지시가 해당 표현을 명시적으로 허용하거나 요구합니까? 코드 위치, 표시 단위와 공식 명칭에도 이 조건을 적용합니다.",
+      "파일 이름과 라인 번호, 표시 한도, 개행 조건 또는 항목 이름으로 실제 대상을 명시할 수 있습니까?",
+    ],
+    negatives: ["검수 목록에 상품 줄을 추가한다.", "제목은 최대 2줄로 표시한다.", "scan.mjs의 42번째 줄을 확인한다."],
+    positives: ["검수 목록에 상품 항목을 추가한다.", "제목은 최대 2라인으로 표시한다.", "`scan.mjs:42`를 확인한다."],
   },
   {
     id: "ko.cell",
     mode: "noun",
     numbered: true,
-    expressions: ["칸", "입력칸"],
-    message: "입력란, 표 셀, 배치 슬롯 등 실제 대상의 이름을 확인합니다.",
+    expressions: ["칸", "입력칸", "선택칸", "빈칸", "한칸", "두칸", "세칸", "한칸씩", "칸번호", "칸수", "칸씩", "칸짜리"],
+    message: "화면 항목이나 구획을 뜻하면 명시적으로 허용한 지시가 있는지 확인합니다. 허용 범위 밖에서는 입력란, 셀 또는 슬롯처럼 실제 대상을 명시합니다.",
     queries: [
-      "사용자가 입력하는 값, 표에서 선택하는 셀, 대상이 배치되는 슬롯 중 무엇을 뜻합니까?",
-      "화면이나 프로젝트에서 정한 이름을 인용합니까?",
+      "이번 결과물에 적용되는 지시가 해당 표현을 명시적으로 허용하거나 요구합니까? 화면이나 프로젝트에서 정한 명칭에도 이 조건을 적용합니다.",
+      "사용자가 값을 입력하는 입력란, 표에서 선택하는 셀 또는 대상을 배치하는 슬롯 중 무엇을 뜻합니까?",
     ],
-    negatives: ["일일 한도에 도달하면 두 칸을 끈다."],
-    positives: ["일일 한도에 도달하면 링크 입력란과 메모 입력란을 비활성화한다."],
+    negatives: ["일일 한도에 도달하면 두 칸을 끈다.", "표의 빈칸만 선택한다."],
+    positives: ["일일 한도에 도달하면 링크 입력란과 메모 입력란을 비활성화한다.", "표에서 비어 있는 셀만 선택한다."],
   },
   {
     id: "ko.level",
@@ -1114,7 +1203,7 @@ const ruleDefinitions = [
   {
     id: "ko.reduce",
     mode: "word",
-    terms: [{ lemma: "줄이다", pos: "verb" }],
+    terms: [reduceTerm],
     expressions: ["줄이다"],
     message: "축약할 내용이나 조정할 수량을 확인합니다.",
     queries: ["축약, 삭제, 수량 조정 중 어떤 변경을 요구합니까?"],
@@ -1559,7 +1648,7 @@ function validateRules(definitions) {
   for (const rule of definitions) {
     if (
       rule.kind !== "literal" ||
-      !["literal", "lemma", "phrase", "noun", "word", "particle"].includes(rule.mode) ||
+      !["literal", "lemma", "phrase", "noun", "word", "particle", "hangul-start", "table-position"].includes(rule.mode) ||
       (rule.numbered !== undefined && (rule.mode !== "noun" || typeof rule.numbered !== "boolean")) ||
       !/^ko\.[a-z0-9-]+$/u.test(rule.id) ||
       ids.has(rule.id) ||
@@ -1585,7 +1674,7 @@ function validateRules(definitions) {
  * @returns {void}
  */
 function validateTerms(rule, lemmas) {
-  if (rule.mode === "literal" || rule.mode === "particle" ||
+  if (["literal", "particle", "hangul-start", "table-position"].includes(rule.mode) ||
       (["noun", "word"].includes(rule.mode) && rule.terms === undefined)) {
     if (rule.terms !== undefined || rule.prefix !== undefined) {
       throw new Error("rules:invalid-expression-rule");
@@ -1979,6 +2068,57 @@ function matchesNounSuffix(suffix, suffixes) {
   return suffixes.has(suffix);
 }
 
+const adjacentTablePosition = new RegExp(`^\\p{Nd}+(?:${"행".normalize("NFD")}|${"열".normalize("NFD")})`, "u");
+
+const reduceForms = buildForms(reduceTerm, false, benefactiveForms);
+const abilityPredicateForms = new Set([
+  ...buildForms({ lemma: "알다", pos: "verb" }, false, benefactiveForms).keys(),
+  ...buildForms({ lemma: "모르다", pos: "verb", conjugation: "reu" }, false, benefactiveForms).keys(),
+]);
+const abilityAdverbs = ["잘", "제대로", "전혀"].map((word) => word.normalize("NFD")).join("|");
+const followingAbilityPredicate = new RegExp(`^[ \\t]+(?:(?:${abilityAdverbs})[ \\t]+)?(\\p{Script=Hangul}+)`, "u");
+const dependentLineParticles = new Set(["", "을", "은", "도", "만", "조차", "마저", "까지", "로"]
+  .map((particle) => particle.normalize("NFD")));
+const lineModifiers = new Set([
+  "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열", "몇", "여러", "한두", "두세",
+  "서너", "각", "매", "첫", "마지막", "다음", "이전",
+].map((word) => word.normalize("NFD")));
+const ordinalEnding = "번째".normalize("NFD");
+
+/**
+ * @param {string} nfd
+ * @param {number} start
+ * @param {number} stop
+ * @param {string} suffix
+ */
+function isLineHomograph(nfd, start, stop, suffix) {
+  const reduction = reduceForms.has(nfd.slice(start, stop));
+  if (!reduction) {
+    if (!dependentLineParticles.has(suffix)) return false;
+    const predicate = followingAbilityPredicate.exec(nfd.slice(stop));
+    if (predicate === null || !abilityPredicateForms.has(predicate[1])) return false;
+  }
+
+  let modifierEnd = start;
+  while (modifierEnd > 0 && /[ \t]/u.test(nfd[modifierEnd - 1])) modifierEnd -= 1;
+  let modifierStart = modifierEnd;
+  while (modifierStart > 0 && isWordCharacter(nfd[modifierStart - 1])) modifierStart -= 1;
+  const modifier = nfd.slice(modifierStart, modifierEnd);
+  if (lineModifiers.has(modifier) || /\p{Nd}$/u.test(modifier) || modifier.endsWith(ordinalEnding)) return false;
+
+  return reduction || (modifierEnd < start &&
+    (modifier.endsWith(FINAL_L) || (suffix === "" && modifier.endsWith(FINAL_N))));
+}
+
+/**
+ * @param {string} nfd
+ * @param {number} start
+ */
+function followsColumnLabel(nfd, start) {
+  const label = /[A-Za-z]{1,3}$/u.exec(nfd.slice(Math.max(0, start - 3), start));
+  return label !== null && !isWordCharacter(characterAt(nfd, start - label[0].length - 1));
+}
+
 /**
  * @param {string} nfd
  * @param {number} start
@@ -1987,21 +2127,30 @@ function matchesNounSuffix(suffix, suffixes) {
  */
 function matchesWordBoundary(nfd, start, descriptor) {
   if (descriptor.mode === "literal") return true;
-  const end = start + descriptor.surface.length;
   const previous = characterAt(nfd, start - 1);
-  const followsNumber = descriptor.numbered && /\p{Nd}/u.test(previous);
-  if (descriptor.mode !== "particle" && isWordCharacter(previous) && !followsNumber) return false;
+  if (descriptor.mode === "hangul-start") {
+    return !isMorphologyTokenCodePoint(previous.codePointAt(0));
+  }
+  const tablePosition = descriptor.mode === "table-position";
+  const followsNumber = (descriptor.numbered || tablePosition) && /\p{Nd}/u.test(previous);
+  if (descriptor.mode !== "particle" && isWordCharacter(previous) && !followsNumber &&
+      !(tablePosition && descriptor.expression === "열" && followsColumnLabel(nfd, start))) return false;
 
+  const end = start + descriptor.surface.length;
   let stop = end;
   while (stop < nfd.length && isMorphologyTokenCodePoint(nfd.charCodeAt(stop))) {
     if (stop - end >= maxParticleLength) return false;
     stop += 1;
   }
-  if (isWordCharacter(characterAt(nfd, stop))) return false;
+  if (isWordCharacter(characterAt(nfd, stop)) &&
+      !(tablePosition && adjacentTablePosition.test(nfd.slice(stop)))) return false;
   const suffix = nfd.slice(end, stop);
+  if (descriptor.expression === "줄" && isLineHomograph(nfd, start, stop, suffix)) return false;
   if (descriptor.mode === "word") return suffix.length === 0;
   const suffixes = particlesAfter(descriptor.surface);
-  return descriptor.mode === "noun" ? matchesNounSuffix(suffix, suffixes) : suffixes.has(suffix);
+  return descriptor.mode === "noun" || tablePosition
+    ? matchesNounSuffix(suffix, suffixes)
+    : suffixes.has(suffix);
 }
 
 /**
