@@ -1,4 +1,4 @@
 interface:
   display_name: "Flexible"
   short_description: "Clarify requirements and track execution plans and verification results."
-  default_prompt: "Use $flexible to review whether the requirements specify the intended outcome, what to change, which constraints to preserve, and the completion criteria. For each open decision, state the question that needs an answer and explain which conditions or results depend on the answer."
+  default_prompt: "Use $flexible to review the request and existing requirements. Check whether the intended outcome or any constraints to preserve are missing, and flag any unsupported changes in scope. If a decision is needed, explain what needs to be confirmed and which conditions or outcomes would change with each choice."

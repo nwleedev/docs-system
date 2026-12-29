@@ -20,13 +20,13 @@ Record each topic's requirements in its `requirements.md`. Reuse the topic direc
 
 ## `requirements.md` records the desired result and constraints
 
-Create `requirements.md` if no requirements document exists or the request calls for a separate one. When revising an existing document, edit only the requested parts. If the request calls for an empty file, leave it empty.
+Edit only the requested parts of the existing requirements document on the same topic. Create `requirements.md` if no such document exists or the request calls for a separate one. If the request calls for an empty file, leave it empty.
 
-For each requirement, record the usage scenario and inputs, what should happen and what result or deliverable is needed, and what to change and which constraints to preserve. Specify which results or deliverables to check and what counts as passing verification. Give each requirement a heading or identifier so the plan can reference it. Record an open question if its answer would change the outcome, what must change, a constraint, or a completion criterion. If a plan already exists, identify the affected steps. Update the requirements once the decision is confirmed.
+Describe the intended outcome and conditions to preserve in whatever form fits. Use a scenario or give an example of how to check completion where helpful. A fixed format, per-requirement headings, and identifiers are optional. Keep open questions separate from confirmed requirements if the answers could change the outcome, scope, constraints, or completion criteria. If a plan already exists, identify the affected steps. Update the requirements once the decision is confirmed.
 
 ### Examples
 
-- **Checking that comments are disabled.** An administrator turns off comments and opens an existing post. The comments area displays a notice that comments are disabled. Previously posted comments are hidden on that screen.
+- **What to display when comments are disabled.** When an administrator disables comments and opens an existing post, the comments area displays a notice that comments are disabled. Existing comments are hidden.
 - **An open question about flood repairs.** If a home floods, is it enough to compare quotes from several providers? Should the service accept requests for an immediate visit before the quotes arrive?
 
 ## `references/*.md` records research for later use
@@ -43,16 +43,16 @@ Create a decision record when an approved choice affects what later steps involv
 
 ### Example
 
-- **Redesigning the home screen of Oregon's traffic management system.** Even a home screen change required testing and deploying the entire system, so regional traffic management centers waited a long time for the changes they needed. The Oregon Department of Transportation and the development team at Oregon State University chose to divide the system into services they could deploy independently. They started with the home screen.
+- **Redesigning the home screen of Oregon's traffic management system.** Even a home screen change required testing and deploying the entire system, so regional traffic management centers waited a long time for the changes they needed. The Oregon Department of Transportation and the development team at Oregon State University chose to split the system into independently deployable services. They started by redesigning the home screen.
 
 ## `plan.md` records the order of steps, completion criteria, and progress
 
-Create or update `plan.md` when the request includes maintaining a written plan. Summarize the intended outcome and constraints at the top. Link to the relevant entries in `requirements.md` and any recorded decisions that the plan follows. Record the following for each step.
+When documenting a plan, create or update `plan.md`. Summarize the intended outcome and constraints to preserve at the top, and link to `requirements.md` and any relevant decision records. Before confirming the plan, identify the steps that will meet and verify each requirement and constraint. Record the following for each step.
 
-- The requirement the step follows, what to change, and what work to perform
-- The deliverable or verification result needed from a prior step and the deliverable this step should produce
+- What to change, what to do, and the request, requirement, or decision that supports it
+- Why the step needs a previous step's deliverable or verification result, if applicable, and what deliverable this step should produce
 - The verification method and pass criteria
-- The current completion status, actual verification results and evidence, and remaining work or conditions for resuming
+- The current completion status, actual verification results and evidence, and remaining steps or conditions for resuming
 - For a pending step, the decision or investigation result needed and what would allow you to confirm the step
 
 Update progress after verifying a step or when execution stops. Mark steps complete only when they meet their pass criteria. Record the final verification result for each requirement and constraint covered by the request.
